@@ -3,6 +3,3 @@ sources:
     url: https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv
     format: csv
     bronze_path: sample/web_csv
-    silver_table: sample_web_csv
-    gold_view: sample_web_csv_gold
-    gold_sql: SELECT * FROM sample_web_csv

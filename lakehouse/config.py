@@ -14,9 +14,6 @@ class SourceConfig:
     url: str
     format: str
     bronze_path: str
-    silver_table: str
-    gold_view: str
-    gold_sql: str | None = None
     file_name: str | None = None
 
     @property
@@ -39,8 +36,6 @@ def _source_from_dict(payload: dict[str, Any]) -> SourceConfig:
         "url",
         "format",
         "bronze_path",
-        "silver_table",
-        "gold_view",
     ]
     missing = [key for key in required if key not in payload or payload[key] in ("", None)]
     if missing:
@@ -50,9 +45,6 @@ def _source_from_dict(payload: dict[str, Any]) -> SourceConfig:
         url=str(payload["url"]),
         format=str(payload["format"]),
         bronze_path=str(payload["bronze_path"]),
-        silver_table=str(payload["silver_table"]),
-        gold_view=str(payload["gold_view"]),
-        gold_sql=payload.get("gold_sql"),
         file_name=payload.get("file_name"),
     )
 

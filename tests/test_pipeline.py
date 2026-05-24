@@ -17,8 +17,6 @@ class PipelineTests(unittest.TestCase):
                 url=source_file.as_uri(),
                 format="csv",
                 bronze_path="test/source",
-                silver_table="test_source",
-                gold_view="test_source_gold",
             )
 
             pipeline = SourceAgnosticPipeline(temp_path / "lakehouse")

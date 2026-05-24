@@ -13,8 +13,6 @@ sources:
     url: https://example.com/data.csv
     format: csv
     bronze_path: unit/source
-    silver_table: unit_source
-    gold_view: unit_source_gold
 """
         with TemporaryDirectory() as temp_dir:
             config_path = Path(temp_dir) / "sources.yaml"

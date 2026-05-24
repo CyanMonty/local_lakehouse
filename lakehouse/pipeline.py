@@ -34,6 +34,14 @@ class SourceAgnosticPipeline:
         self.silver_path.mkdir(parents=True, exist_ok=True)
         self.gold_path.mkdir(parents=True, exist_ok=True)
 
+    @staticmethod
+    def _silver_table_name(source: SourceConfig) -> str:
+        return source.name
+
+    @staticmethod
+    def _gold_view_name(source: SourceConfig) -> str:
+        return f"{source.name}_gold"
+
     def run_bronze(self, sources: list[SourceConfig]) -> list[IngestedAsset]:
         assets: list[IngestedAsset] = []
         for source in sources:
@@ -56,8 +64,9 @@ class SourceAgnosticPipeline:
         try:
             for asset in assets:
                 query = duckdb_scan_sql(asset.source.normalized_format, asset.bronze_file)
+                silver_table = self._silver_table_name(asset.source)
                 conn.execute(
-                    f"CREATE OR REPLACE TABLE {asset.source.silver_table} AS "
+                    f"CREATE OR REPLACE TABLE {silver_table} AS "
                     f"SELECT * FROM {query}"
                 )
         finally:
@@ -74,8 +83,9 @@ class SourceAgnosticPipeline:
         conn = duckdb.connect(str(db_path))
         try:
             for source in sources:
-                sql = source.gold_sql or f"SELECT * FROM {source.silver_table}"
-                conn.execute(f"CREATE OR REPLACE VIEW {source.gold_view} AS {sql}")
+                silver_table = self._silver_table_name(source)
+                gold_view = self._gold_view_name(source)
+                conn.execute(f"CREATE OR REPLACE VIEW {gold_view} AS SELECT * FROM {silver_table}")
         finally:
             conn.close()
 
@@ -93,4 +103,4 @@ class SourceAgnosticPipeline:
             import dlt  # type: ignore
         except ImportError:
             return None
-        return dlt.table(name=source.silver_table)
+        return dlt.table(name=source.name)

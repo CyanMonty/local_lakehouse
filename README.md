@@ -21,7 +21,7 @@ tests/
 
 - **PySpark**: source-agnostic dataframe reads for bronze files
 - **DLT**: optional table registration pattern per source
-- **DuckDB**: local silver/gold transformations over bronze files
+- **DuckDB**: local query layer over bronze files (silver/gold modeled in dbt)
 
 ## Source configuration (YAML)
 
@@ -33,15 +33,12 @@ sources:
     url: https://example.com/weather.csv
     format: csv
     bronze_path: weather/noaa
-    silver_table: weather_noaa
-    gold_view: weather_noaa_gold
-    gold_sql: SELECT * FROM weather_noaa
 ```
 
 ## Usage
 
 ```bash
-python -m unittest -q
+python -m unittest discover -s tests -q
 ```
 
 ```python
@@ -56,6 +53,5 @@ sources = load_sources_config(
 pipeline = SourceAgnosticPipeline(root)
 assets = pipeline.run_bronze(sources)
 # Optional if duckdb is installed:
-pipeline.run_silver(assets)
-pipeline.run_gold(sources)
+pipeline.run_silver(assets)  # creates table names from source.name
 ```
