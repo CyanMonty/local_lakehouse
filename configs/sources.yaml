@@ -1,0 +1,5 @@
+sources:
+  - name: sample_web_csv
+    url: https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv
+    format: csv
+    bronze_path: sample/web_csv
