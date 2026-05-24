@@ -1,6 +1,6 @@
 # local_lakehouse
 
-Local lakehouse scaffolding with bronze/silver/gold layers and a YAML-driven, source-agnostic ingestion pattern.
+Local lakehouse scaffolding with YAML-driven, source-agnostic raw/bronze ingestion.
 
 ## Layout
 
@@ -21,7 +21,7 @@ tests/
 
 - **PySpark**: source-agnostic dataframe reads for bronze files
 - **DLT**: optional table registration pattern per source
-- **DuckDB**: local query layer over bronze files (silver/gold modeled in dbt)
+- **dbt**: silver/gold modeling outside this Python ingestion package
 
 ## Source configuration (YAML)
 
@@ -52,6 +52,5 @@ sources = load_sources_config(
 )
 pipeline = SourceAgnosticPipeline(root)
 assets = pipeline.run_bronze(sources)
-# Optional if duckdb is installed:
-pipeline.run_silver(assets)  # creates table names from source.name
+# Re-runs append only new rows to bronze files for line-delimited formats.
 ```
